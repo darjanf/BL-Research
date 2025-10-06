@@ -1,0 +1,607 @@
+<!DOCTYPE HTML>
+<html lang="de">
+<head>
+    <title>Investment Report - Ihre Analyse</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        @import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300italic,600,600italic");
+        
+        html, body, div, span, h1, h2, h3, h4, h5, h6, p, a, em, img, strong, ul, li, section, header, footer {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            font-size: 100%;
+            font: inherit;
+            vertical-align: baseline;
+        }
+        
+        *, *:before, *:after {
+            box-sizing: border-box;
+        }
+        
+        html {
+            font-size: 16pt;
+            overflow-x: hidden;
+        }
+        
+        @media screen and (max-width: 1680px) {
+            html { font-size: 13pt; }
+        }
+        
+        @media screen and (max-width: 1280px) {
+            html { font-size: 12pt; }
+        }
+        
+        @media screen and (max-width: 736px) {
+            html { font-size: 11pt; }
+        }
+        
+        @media screen and (max-width: 480px) {
+            html { font-size: 10pt; }
+        }
+        
+        body {
+            background-color: #0d0d0d;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%2364b5f6' fill-opacity='0.03'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            overflow-x: hidden;
+            width: 100%;
+        }
+        
+        body {
+            color: #e0e0e0;
+            font-family: "Source Sans Pro", Helvetica, sans-serif;
+            font-size: 17pt;
+            font-weight: 300;
+            line-height: 1.65;
+        }
+        
+        @media screen and (max-width: 1680px) {
+            body { font-size: 14pt; }
+        }
+        
+        @media screen and (max-width: 1280px) {
+            body { font-size: 12pt; }
+        }
+        
+        @media screen and (max-width: 736px) {
+            body { font-size: 11pt; }
+        }
+        
+        @media screen and (max-width: 480px) {
+            body { font-size: 10pt; }
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: #ffffff;
+            font-weight: 300;
+            line-height: 1.5;
+            margin: 0 0 1em 0;
+        }
+        
+        h1 { font-size: 2.75em; letter-spacing: -0.035em; }
+        h2 { font-size: 2em; letter-spacing: -0.025em; }
+        h3 { font-size: 1.35em; letter-spacing: -0.025em; }
+        h4 { font-size: 1.1em; }
+        
+        p {
+            margin: 0 0 2em 0;
+        }
+        
+        strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+        
+        .wrapper {
+            padding: 6em 0 4em 0;
+        }
+        
+        @media screen and (max-width: 980px) {
+            .wrapper { padding: 4em 0 2em 0; }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .wrapper { padding: 3em 0 1.5em 0; }
+        }
+        
+        .wrapper.style1 {
+            background-color: #1a1a1a;
+            background-image: linear-gradient(60deg, #1a1a1a 0%, #0d1117 100%);
+            color: #e0e0e0;
+        }
+        
+        .wrapper.style1 h1, .wrapper.style1 h2, .wrapper.style1 h3, .wrapper.style1 h4 {
+            color: #fff;
+        }
+        
+        .wrapper.style2 {
+            background-color: #1a1a1a;
+        }
+        
+        .wrapper.style3 {
+            background-color: #0d0d0d;
+        }
+        
+        .wrapper.special {
+            text-align: center;
+        }
+        
+        .inner {
+            margin: 0 auto;
+            max-width: 65em;
+            width: calc(100% - 6em);
+        }
+        
+        @media screen and (max-width: 980px) {
+            .inner { width: calc(100% - 4em); }
+        }
+        
+        @media screen and (max-width: 736px) {
+            .inner { width: calc(100% - 3em); }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .inner { width: calc(100% - 2em); }
+        }
+        
+        #banner {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: default;
+            height: 100vh;
+            min-height: 35em;
+            overflow: hidden;
+            position: relative;
+            text-align: center;
+        }
+        
+        #banner h2 {
+            font-size: 3.5em;
+            margin: 0 0 0.5em 0;
+        }
+        
+        #banner p {
+            font-size: 1.35em;
+            margin-bottom: 1.75em;
+        }
+        
+        @media screen and (max-width: 980px) {
+            #banner {
+                height: auto;
+                min-height: 0;
+                padding: 6em 0;
+            }
+            #banner h2 { font-size: 2.5em; }
+            #banner p { font-size: 1.1em; }
+        }
+        
+        @media screen and (max-width: 736px) {
+            #banner h2 { font-size: 2em; }
+        }
+        
+        @media screen and (max-width: 480px) {
+            #banner {
+                padding: 4em 0;
+            }
+            #banner h2 { font-size: 1.75em; }
+            #banner p { font-size: 1em; }
+        }
+        
+        .major {
+            margin: 0 0 3em 0;
+        }
+        
+        .major h2 {
+            font-size: 2em;
+        }
+        
+        .major p {
+            color: #b0b0b0;
+            font-size: 1.25em;
+        }
+        
+        @media screen and (max-width: 736px) {
+            .major { margin: 0 0 2em 0; }
+            .major h2 { font-size: 1.75em; }
+            .major p { font-size: 1.1em; }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .major h2 { font-size: 1.5em; }
+            .major p { font-size: 1em; }
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            box-sizing: border-box;
+            margin: -40px 0 0 -40px;
+        }
+        
+        .row > * {
+            box-sizing: border-box;
+            padding: 40px 0 0 40px;
+        }
+        
+        .row.gtr-150 {
+            margin: -60px 0 0 -60px;
+        }
+        
+        .row.gtr-150 > * {
+            padding: 60px 0 0 60px;
+        }
+        
+        @media screen and (max-width: 980px) {
+            .row {
+                margin: -30px 0 0 -30px;
+            }
+            .row > * {
+                padding: 30px 0 0 30px;
+            }
+            .row.gtr-150 {
+                margin: -40px 0 0 -40px;
+            }
+            .row.gtr-150 > * {
+                padding: 40px 0 0 40px;
+            }
+        }
+        
+        @media screen and (max-width: 736px) {
+            .row {
+                margin: -20px 0 0 -20px;
+            }
+            .row > * {
+                padding: 20px 0 0 20px;
+            }
+            .row.gtr-150 {
+                margin: -30px 0 0 -30px;
+            }
+            .row.gtr-150 > * {
+                padding: 30px 0 0 30px;
+            }
+        }
+        
+        .col-4 {
+            width: 33.33333%;
+        }
+        
+        .col-6-medium {
+            width: 50%;
+        }
+        
+        .col-12-xsmall {
+            width: 100%;
+        }
+        
+        @media screen and (max-width: 980px) {
+            .col-6-medium {
+                width: 50%;
+            }
+        }
+        
+        @media screen and (max-width: 736px) {
+            .col-4, .col-6-medium {
+                width: 100%;
+            }
+            .col-12-xsmall {
+                width: 100%;
+            }
+        }
+        
+        .stat-box {
+            background: #1a1a1a;
+            border: 1px solid #2d2d2d;
+            border-radius: 4px;
+            padding: 2em;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(100, 181, 246, 0.2);
+            border-color: #64b5f6;
+        }
+        
+        .stat-box h4 {
+            color: #64b5f6;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin: 0 0 0.5em 0;
+        }
+        
+        .stat-value {
+            color: #ffffff;
+            font-size: 2.5em;
+            font-weight: 600;
+            display: block;
+            word-break: break-word;
+        }
+        
+        @media screen and (max-width: 736px) {
+            .stat-box {
+                padding: 1.5em;
+            }
+            .stat-box h4 {
+                font-size: 0.8em;
+            }
+            .stat-value {
+                font-size: 2em;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .stat-box {
+                padding: 1.25em;
+            }
+            .stat-value {
+                font-size: 1.75em;
+            }
+        }
+        
+        .content-section {
+            background: #1a1a1a;
+            border: 1px solid #2d2d2d;
+            border-radius: 4px;
+            padding: 3em;
+            margin-bottom: 2em;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            overflow-x: hidden;
+        }
+        
+        @media screen and (max-width: 736px) {
+            .content-section {
+                padding: 2em;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .content-section {
+                padding: 1.5em;
+            }
+        }
+        
+        .chart-wrapper {
+            background: #1a1a1a;
+            border: 1px solid #2d2d2d;
+            border-radius: 4px;
+            padding: 2em;
+            margin: 2em 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .chart-wrapper > div {
+            min-width: 300px;
+            width: 100%;
+        }
+        
+        @media screen and (max-width: 736px) {
+            .chart-wrapper {
+                padding: 1em;
+                margin: 1.5em 0;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .chart-wrapper {
+                padding: 0.75em;
+                margin: 1em 0;
+            }
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #1a2332 0%, #1a2a33 100%);
+            border-left: 4px solid #64b5f6;
+            border-radius: 4px;
+            padding: 2em;
+            margin: 2em 0;
+            overflow-x: hidden;
+            word-wrap: break-word;
+        }
+        
+        @media screen and (max-width: 736px) {
+            .highlight-box {
+                padding: 1.5em;
+                margin: 1.5em 0;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .highlight-box {
+                padding: 1.25em;
+                margin: 1em 0;
+            }
+        }
+        
+        ul.actions {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        ul.actions li {
+            padding: 0.75em 0;
+            border-bottom: 1px solid rgba(100, 181, 246, 0.1);
+            color: #e0e0e0;
+        }
+        
+        ul.actions li:before {
+            content: "→";
+            color: #64b5f6;
+            font-weight: 600;
+            margin-right: 1em;
+        }
+        
+        footer {
+            background-color: #0d0d0d;
+            border-top: 1px solid #2d2d2d;
+            padding: 4em 0;
+            text-align: center;
+            color: #808080;
+            font-size: 0.9em;
+        }
+        
+        @media screen and (max-width: 736px) {
+            footer {
+                padding: 3em 0;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            footer {
+                padding: 2em 0;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body class="landing">
+    
+    <!-- Banner -->
+    <section id="banner">
+        <div class="inner">
+            <h2>Investment Report</h2>
+            <p>Ihre persönliche Marktanalyse<br />
+            Erstellt am 06. October 2025</p>
+        </div>
+    </section>
+    
+    <!-- Key Metrics -->
+    <section id="one" class="wrapper style2 special">
+        <div class="inner">
+            <header class="major">
+                <h2>Ihre Investment-Übersicht</h2>
+                <p>Die wichtigsten Kennzahlen auf einen Blick</p>
+            </header>
+            <div class="row gtr-150">
+                <div class="col-4 col-6-medium col-12-xsmall">
+                    <div class="stat-box">
+                        <h4>Konjunkturzyklus</h4>
+                        <span class="stat-value">Expansion</span>
+                    </div>
+                </div>
+                <div class="col-4 col-6-medium col-12-xsmall">
+                    <div class="stat-box">
+                        <h4>Wirtschaftsstärke</h4>
+                        <span class="stat-value">81/100</span>
+                    </div>
+                </div>
+                <div class="col-4 col-6-medium col-12-xsmall">
+                    <div class="stat-box">
+                        <h4>Rezessionsrisiko</h4>
+                        <span class="stat-value">10%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- AI Narrative -->
+    <section id="narrative" class="wrapper style1 special"><div class="inner"><header class="major"><h2>KI-Marktanalyse</h2><p>Detaillierte Einschätzung der aktuellen Marktlage</p></header><div class="content-section"><p>Die US-Märkte befinden sich in einer faszinierenden Phase, in der die Diskrepanz zwischen der boomenden AI-Infrastruktur und der schwächelnden Realwirtschaft immer deutlicher zutage tritt. Mit einer Equipment-Capex von beeindruckenden 9,9% erleben wir gerade die größte Hardware-Investitionswelle seit der Dotcom-Ära, während die Gesamtwirtschaft mit einem BIP-Wachstum von nur 2,1% und einem negativen Momentum von -0,70 bereits deutliche Ermüdungserscheinungen zeigt. </p>
+<p><div class="chart-wrapper"><div>                            <div id="5d0dd74e-7768-474e-b370-c3920772dc38" class="plotly-graph-div" style="height:350px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("5d0dd74e-7768-474e-b370-c3920772dc38")) {                    Plotly.newPlot(                        "5d0dd74e-7768-474e-b370-c3920772dc38",                        [{"line":{"color":"#5385c1","width":3},"marker":{"size":10},"mode":"lines+markers","name":"Equipment Capex","x":["Q1 2024","Q2 2024","Q3 2024","Q4 2024"],"y":[7.5,8.2,9.1,9.9],"type":"scatter"},{"line":{"color":"#21b2a6","width":3},"marker":{"size":10},"mode":"lines+markers","name":"Total Capex","x":["Q1 2024","Q2 2024","Q3 2024","Q4 2024"],"y":[2.5,2.6,2.7,2.7],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"dark"},"paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"font":{"color":"#e0e0e0"},"margin":{"l":40,"r":40,"t":80,"b":40},"title":{"text":"Private Capital Expenditure"},"xaxis":{"title":{"text":"Quarter"}},"yaxis":{"title":{"text":"% of GDP"}},"height":350,"hovermode":"x unified","paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)"},                        {"responsive": true}                    )                };            </script>        </div></div></p>
+<p>Diese massive Kapitalallokation in Hardware-Infrastruktur schafft klare Gewinner entlang der gesamten Wertschöpfungskette. Interessanterweise positionieren sich gerade die traditionellen Sektoren als die attraktivsten Plays in diesem Umfeld. <strong>ConocoPhillips (COP)</strong> mit einem KGV von nur 12,6 und einem Makro-Fit-Score von 80/100 profitiert direkt vom enormen Energiebedarf der neuen Datencenter-Infrastruktur. Die Energieintensität der AI-Revolution wird systematisch unterschätzt – jede ChatGPT-Anfrage verbraucht zehnmal mehr Energie als eine Google-Suche. Parallel dazu bieten die großen Banken wie <strong>JPMorgan (JPM)</strong> bei einem KGV von 15,9 eine attraktive Kombination aus solidem Wachstum und der Fähigkeit, von den stabilen Zinsen in der Late-Expansion-Phase zu profitieren.</p>
+<p><div class="chart-wrapper"><div>                            <div id="ebbe3ea7-4a1c-467f-b2e0-d1e9e90ce019" class="plotly-graph-div" style="height:300px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("ebbe3ea7-4a1c-467f-b2e0-d1e9e90ce019")) {                    Plotly.newPlot(                        "ebbe3ea7-4a1c-467f-b2e0-d1e9e90ce019",                        [{"delta":{"reference":3.0},"gauge":{"axis":{"range":[null,5]},"bar":{"color":"#5385c1"},"steps":[{"color":"#ffcccc","range":[0,2]},{"color":"#ccffcc","range":[2,3]},{"color":"#90EE90","range":[3,5]}]},"mode":"gauge+number+delta","title":{"text":"Real GDP Growth (YoY %)"},"value":2.1,"type":"indicator"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"dark"},"paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"font":{"color":"#e0e0e0"},"margin":{"l":20,"r":20,"t":60,"b":20},"height":300,"paper_bgcolor":"rgba(0,0,0,0)"},                        {"responsive": true}                    )                };            </script>        </div></div></p>
+<p>Die makroökonomische Realität zeigt jedoch Risse im Fundament. Mit stagnierenden Nonfarm Payrolls bei 0,0% und einem ISM Manufacturing PMI im negativen Bereich (-0,6) deutet vieles darauf hin, dass die Breite der US-Wirtschaft nicht von der AI-Euphorie profitiert. Die Total Capex von nur 2,7% – verglichen mit den 9,9% bei Equipment – signalisiert, dass Unternehmen andere Investitionsbereiche zurückfahren, um die AI-Hardware zu finanzieren. Diese Umschichtung ist nicht nachhaltig und wird sich spätestens dann rächen, wenn die versprochenen Produktivitätsgewinne ausbleiben. Der Leading Economic Index bei 56,4 mag noch Expansion signalisieren, aber der Trend zeigt klar: Wir nähern uns dem Scheitelpunkt des Zyklus.</p>
+<p>Die Inflation bei 2,9% mit steigendem Trend verkompliziert die Situation erheblich. Die Fed kann nicht aggressiv die Zinsen senken, ohne eine neue Inflationswelle zu riskieren, gleichzeitig bremst die schwache Realwirtschaft bereits spürbar. In diesem Spannungsfeld werden defensive Qualitätsaktien zur bevorzugten Wahl. </p>
+<p><div class="chart-wrapper"><div>                            <div id="516f7b82-5f45-4ae0-b92d-e0b28f92d8e6" class="plotly-graph-div" style="height:350px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("516f7b82-5f45-4ae0-b92d-e0b28f92d8e6")) {                    Plotly.newPlot(                        "516f7b82-5f45-4ae0-b92d-e0b28f92d8e6",                        [{"fill":"tozeroy","fillcolor":"rgba(33, 178, 166, 0.2)","line":{"color":"#21b2a6","width":3},"mode":"lines+markers","name":"CPI Inflation","x":["Jul","Aug","Sep","Oct","Nov","Dec"],"y":[2.5,2.6,2.7,2.8,2.9,2.9],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"dark"},"paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"shapes":[{"line":{"color":"#5385c1","dash":"dash"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":2.0,"y1":2.0,"yref":"y"}],"annotations":[{"showarrow":false,"text":"Fed Target 2%","x":1,"xanchor":"right","xref":"x domain","y":2.0,"yanchor":"bottom","yref":"y"}],"yaxis":{"title":{"text":"Inflation Rate (%)"},"range":[0,4]},"font":{"color":"#e0e0e0"},"margin":{"l":40,"r":40,"t":80,"b":40},"title":{"text":"CPI Inflation Trend"},"xaxis":{"title":{"text":"Month 2024"}},"height":350,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)"},                        {"responsive": true}                    )                };            </script>        </div></div></p>
+<p><strong>Ecolab (ECL)</strong> mag mit einem KGV von 37,0 auf den ersten Blick teuer erscheinen, aber das Unternehmen ist perfekt positioniert für die kommende Phase: Als führender Anbieter von Wassermanagement- und Hygienelösungen profitiert ECL sowohl vom Wasserbedarf der Datencenter als auch von der zunehmenden Regulierung im Umweltbereich. Die Banken <strong>Bank of America (BAC)</strong> und <strong>Wells Fargo (WFC)</strong> mit KGVs von 14,8 bzw. 13,9 bieten zusätzlich attraktive Dividendenrenditen und werden von der Net-Interest-Margin-Stabilisierung profitieren, während Tech-Aktien unter Bewertungsdruck geraten.</p>
+<p>Das Risikoprofil für die kommenden Monate wird maßgeblich von drei Faktoren bestimmt: Erstens, die Frage ob die AI-Investments tatsächlich zu messbaren Produktivitätsgewinnen führen – bisher sehen wir davon wenig in den Unternehmenszahlen. Zweitens, die Fed-Politik bei hartnäckiger Inflation über dem 2%-Ziel. Und drittens, die geopolitischen Risiken, die bei einem schwächelnden Wachstum besonders durchschlagen könnten. Die IP & Software Capex von 6,2% zeigt, dass die Software-Seite des AI-Booms deutlich moderater läuft als die Hardware-Seite – ein Warnsignal, dass die Monetarisierung hinter den Investments zurückbleibt.</p>
+<p>Für die nächsten 6-12 Monate erwarte ich ein Soft-Landing-Szenario mit einer Wahrscheinlichkeit von 60%. Der LEI bei 56,4 und die niedrige Rezessionswahrscheinlichkeit von 10% stützen diese Einschätzung, aber das negative Momentum in fast allen Wachstumsindikatoren mahnt zur Vorsicht. Das BIP-Wachstum wird sich voraussichtlich weiter auf 1,5-1,8% abschwächen, während die Inflation hartnäckig über 2,5% verharrt. In diesem Umfeld werden Value-Aktien und defensive Sektoren outperformen. Die Trigger für eine Neubewertung sind klar: Sollte der ISM Manufacturing über 50 steigen oder die Inflation unter 2,5% fallen, könnte sich das Momentum wieder drehen. Bis dahin gilt: Qualität vor Wachstum, Dividenden vor Kapitalgewinnen, und etablierte Geschäftsmodelle vor spekulativen AI-Plays.</p>
+<h3><strong>Action Items für Ihr Portfolio:</strong></h3>
+<ul class="actions">
+<li><strong>Sofort:</strong> Portfolio-Review durchführen - Tech-Allokation über 35%? Reduzieren und in unsere Top-Picks umschichten</li>
+<li><strong>Diese Woche:</strong> Einstieg in ConocoPhillips (COP) mit 30% der geplanten Position bei Kursen unter $115</li>
+<li><strong>Diese Woche:</strong> JPMorgan-Position aufbauen, gestaffelt über 3 Tranchen bei Rücksetzern</li>
+<li><strong>Nächster Monat:</strong> Fed-Meeting am 12. November genau beobachten - Dot-Plot wichtiger als Zinsentscheidung</li>
+<li><strong>Nächster Monat:</strong> Bei CPI-Print über 3,2% weitere Tech-Reduktion, bei unter 2,8% Tech-Aufstockung</li>
+<li><strong>Q1 2025:</strong> Rebalancing auf 40% Financials/Energy, 30% Defensive, 20% Tech, 10% Cash/Bonds</li>
+<li><strong>Q1 2025:</strong> Watchlist für Rezessions-Hedge vorbereiten: Long TLT, Short Russell 2000</li>
+</ul>
+<p>Die kommenden Quartale werden zeigen, ob die AI-Revolution tatsächlich die versprochene Produktivitätsrevolution liefert oder ob wir eine klassische Übertreibung erleben. Die Positionierung in qualitativ hochwertigen Value-Aktien mit starken Bilanzen und nachhaltigen Geschäftsmodellen bietet das beste Risiko-Rendite-Profil in diesem unsicheren Umfeld. Die Party im Tech-Sektor mag noch weitergehen, aber die klugen Investoren sichern bereits ihre Gewinne und schichten in die Gewinner der nächsten Phase um.</p></div></div></section>
+    
+    <!-- Asset Allocation -->
+    
+            <section id="allocation" class="wrapper style3 special">
+                <div class="inner">
+                    <header class="major">
+                        <h2>Ihre Vermögensaufteilung</h2>
+                        <p>Basierend auf der aktuellen Wirtschaftslage und Ihrem Risikoprofil</p>
+                    </header>
+                    <div class="row gtr-150">
+                        
+                <div class="col-4 col-6-medium col-12-xsmall">
+                    <div class="stat-box">
+                        <h4>US-Aktien</h4>
+                        <span class="stat-value">55.0%</span>
+                    </div>
+                </div>
+                
+                <div class="col-4 col-6-medium col-12-xsmall">
+                    <div class="stat-box">
+                        <h4>US Bonds</h4>
+                        <span class="stat-value">30.0%</span>
+                    </div>
+                </div>
+                
+                <div class="col-4 col-6-medium col-12-xsmall">
+                    <div class="stat-box">
+                        <h4>Int. Aktien</h4>
+                        <span class="stat-value">8.0%</span>
+                    </div>
+                </div>
+                
+                <div class="col-4 col-6-medium col-12-xsmall">
+                    <div class="stat-box">
+                        <h4>Rohstoffe</h4>
+                        <span class="stat-value">5.0%</span>
+                    </div>
+                </div>
+                
+                <div class="col-4 col-6-medium col-12-xsmall">
+                    <div class="stat-box">
+                        <h4>Gold</h4>
+                        <span class="stat-value">2.0%</span>
+                    </div>
+                </div>
+                
+                <div class="col-4 col-6-medium col-12-xsmall">
+                    <div class="stat-box">
+                        <h4>Cash</h4>
+                        <span class="stat-value">0.0%</span>
+                    </div>
+                </div>
+                
+                    </div>
+                </div>
+            </section>
+            
+    
+    <!-- Recommendations -->
+    <section id="recommendations" class="wrapper style2 special">
+        <div class="inner">
+            <header class="major">
+                <h2>Handlungsempfehlungen</h2>
+                <p>Konkrete Schritte für Ihr Portfolio</p>
+            </header>
+            <div class="highlight-box">
+                <h3>Das Wichtigste in Kürze</h3>
+                <p><strong>Die Wirtschaftslage ist stabil. Nutzen Sie die Gelegenheit für Wachstumsinvestments.</strong></p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="inner">
+            <p><strong>Wichtiger Hinweis:</strong> Diese Analyse dient nur zu Informationszwecken und stellt keine Anlageberatung dar.</p>
+            <p style="margin-top: 1em;">Generiert mit KI-unterstützter Analyse • Macro Investment Pipeline v3.1</p>
+        </div>
+    </footer>
+    
+</body>
+</html>
