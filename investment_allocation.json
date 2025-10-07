@@ -1,0 +1,47 @@
+{
+  "generated_at": "2025-10-07T00:03:19.632122",
+  "risk_tolerance": "moderate",
+  "business_cycle_regime": "LATE_EXPANSION",
+  "macro_score": NaN,
+  "news_sentiment": 3.4429511918514866,
+  "asset_allocation": {
+    "US_Stocks": 50.0,
+    "US_Bonds": 30.0,
+    "International_Stocks": 8.0,
+    "Commodities": 5.0,
+    "Gold": 4.0,
+    "Cash": 3.0
+  },
+  "sector_recommendations": [
+    {
+      "sector": "Energy",
+      "recommendation": "Overweight",
+      "rationale": "Historically outperforms in Late Expansion"
+    },
+    {
+      "sector": "Materials",
+      "recommendation": "Neutral",
+      "rationale": "Historically outperforms in Late Expansion"
+    },
+    {
+      "sector": "Financials",
+      "recommendation": "Neutral",
+      "rationale": "Historically outperforms in Late Expansion"
+    }
+  ],
+  "rationale": {
+    "main_narrative": "Challenging macro backdrop. LATE_EXPANSION with elevated downside risks.",
+    "risk_statement": "Low recession risk (10%). Constructive for risk assets.",
+    "news_overlay": "News sentiment aligned with fundamentals.",
+    "allocation_logic": "Balanced allocation between growth and defensive assets.",
+    "key_drivers": [
+      "Economy in LATE EXPANSION phase with low confidence"
+    ]
+  },
+  "rebalancing_triggers": [
+    "Business cycle shifts from LATE_EXPANSION",
+    "Macro score moves outside nan-nan range",
+    "Recession probability rises above 40%",
+    "News sentiment shifts by more than 30 points"
+  ]
+}
